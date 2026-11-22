@@ -5,12 +5,14 @@
 #     by Sergio00166        #
 #############################
 # Use FGS at 10
-from vsdenoise import bm3d, nl_means
 from vstools import initialize_clip, finalize_clip
 from vsdehalo.mask import fine_dehalo
 from vskernels import Hermite, Catrom
 from vodesfunc import RescaleBuilder
+from vsdenoise import nl_means, bm3d
+from functions import bm3d_luma
 from vssource import BestSource
+from vsdenoise import nl_means
 from vsscale import ArtCNN
 import vapoursynth as vs
 from os import cpu_count
@@ -19,15 +21,6 @@ core = vs.core
 core.num_threads = cpu_count() // 2
 src = BestSource.source("__SRC__")
 src = initialize_clip(src)
-
-# Default wrapper is an fucking dumbass
-def bm3d_luma(clip, **kwargs):
-    y,u,v = core.std.SplitPlanes(clip)
-    y = core.resize.Point(y, format=vs.GRAYS)
-    denoise = bm3d(y, **kwargs)
-    final = core.resize.Point(denoise, format=clip.format.id)
-    yuv = core.std.ShufflePlanes([final, u, v], planes=[0, 0, 0], colorfamily=vs.YUV)
-    return yuv
 
 _, rescale = (
     RescaleBuilder(src)
