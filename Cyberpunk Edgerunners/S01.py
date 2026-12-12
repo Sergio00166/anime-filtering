@@ -4,7 +4,7 @@
 #       JPBD source         #  
 #     by Sergio00166        #
 #############################
-# Use FGS at 15
+
 from vstools import initialize_clip, finalize_clip
 from functions import bm3d_luma, NERSSAA
 from vsdehalo.mask import fine_dehalo
@@ -18,7 +18,7 @@ core.num_threads = cpu_count() // 2
 src = BestSource.source("__SRC__")
 src = initialize_clip(src) 
 
-filtered = NERSSAA(src, sharpness=0.75)
+filtered = NERSSAA(src, sharpness=0.6)
 deh = fine_dehalo(filtered, ss=1, planes=0)
 denoise = bm3d_luma(deh, sigma=4, tr=2, profile=bm3d.Profile.FAST)
 denoise = nl_means(denoise, h=0.4, tr=2, planes=[1, 2])

@@ -4,7 +4,7 @@
 #       JPBD source         #  
 #     by Sergio00166        #
 #############################
-# Use FGS at 20
+
 from vodesfunc.rescale_ext.mixed_rescale import MixedRB
 from vstools import initialize_clip, finalize_clip
 from vskernels import BicubicSharp, Lanczos, Catrom

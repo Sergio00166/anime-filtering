@@ -4,7 +4,7 @@
 #       JPBD source         #  
 #     by Sergio00166        #
 #############################
-# Use FGS at 20
+
 from vstools import initialize_clip, finalize_clip
 from vsdehalo.mask import fine_dehalo
 from vsdenoise import nl_means, bm3d

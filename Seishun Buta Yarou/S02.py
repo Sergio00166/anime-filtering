@@ -17,9 +17,9 @@ core.num_threads = cpu_count() // 2
 src = BestSource.source("__SRC__")
 src = initialize_clip(src)
 
-filtered = NERSSAA(src, sharpness=0.75)
-denoise = bm3d_luma(filtered, sigma=2, tr=2, profile=bm3d.Profile.FAST)
-denoise = nl_means(denoise, h=0.3, tr=2, planes=[1, 2])
+filtered = NERSSAA(src, sharpness=0.6)
+denoise = bm3d_luma(filtered, sigma=2, tr=0, profile=bm3d.Profile.FAST)
+denoise = nl_means(denoise, h=0.3, tr=0, planes=[1, 2])
 deband = core.placebo.Deband(denoise, planes=1, threshold=1, grain=1)
 finalize_clip(deband).set_output()
 
